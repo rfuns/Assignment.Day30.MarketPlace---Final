@@ -4,15 +4,15 @@ import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App.jsx'
 import { AuthProvider } from './context/AuthContext'
-import { KartuProvider } from './context/KartuContext'
+import { RanjangProvider } from './context/RanjangContext'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <AuthProvider>
-        <KartuProvider>
+        <RanjangProvider>
           <App />
-        </KartuProvider>
+        </RanjangProvider>
       </AuthProvider>
     </BrowserRouter>
   </StrictMode>,

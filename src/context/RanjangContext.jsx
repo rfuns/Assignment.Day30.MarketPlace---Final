@@ -1,17 +1,23 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 
-const KartuContext = createContext(null)
-const KEY = 'marketplace_cart'
+const RanjangContext = createContext(null)
+const KEY = 'marketplace_ranjang'
+const OLD_KEY = 'marketplace_cart' // kunci lama, dipindahkan sekali agar isi keranjang tidak hilang
 
 const read = () => {
   try {
+    const old = localStorage.getItem(OLD_KEY)
+    if (old !== null) {
+      if (localStorage.getItem(KEY) === null) localStorage.setItem(KEY, old)
+      localStorage.removeItem(OLD_KEY)
+    }
     return JSON.parse(localStorage.getItem(KEY)) || []
   } catch {
     return []
   }
 }
 
-export function KartuProvider({ children }) {
+export function RanjangProvider({ children }) {
   const [items, setItems] = useState(read) // [{ product, qty }]
 
   useEffect(() => localStorage.setItem(KEY, JSON.stringify(items)), [items])
@@ -46,8 +52,8 @@ export function KartuProvider({ children }) {
     }),
     [items, add, setQty, remove, clear],
   )
-  return <KartuContext.Provider value={value}>{children}</KartuContext.Provider>
+  return <RanjangContext.Provider value={value}>{children}</RanjangContext.Provider>
 }
 
 // eslint-disable-next-line react-refresh/only-export-components
-export const useKartu = () => useContext(KartuContext)
+export const useRanjang = () => useContext(RanjangContext)

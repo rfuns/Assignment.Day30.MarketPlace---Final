@@ -57,12 +57,12 @@ File: `src/main.jsx`
 index.html -> main.jsx
   BrowserRouter          (routing berbasis URL)
     AuthProvider         (state login: user, token)
-      KartuProvider      (state keranjang)
+      RanjangProvider    (state keranjang)
         App              (daftar route)
 ```
 
 - `AuthProvider` membaca `marketplace_token` dan `marketplace_user` dari `localStorage`. Jika token ada, user langsung dianggap login (sesi bertahan setelah refresh).
-- `KartuProvider` membaca `marketplace_cart` dari `localStorage`, dan menyimpannya kembali setiap isi keranjang berubah.
+- `RanjangProvider` membaca `marketplace_ranjang` dari `localStorage`, dan menyimpannya kembali setiap isi keranjang berubah. Jika masih ada data di kunci lama `marketplace_cart`, data itu dipindahkan sekali ke kunci baru lalu kunci lama dihapus.
 - Semua halaman dibungkus komponen `Layout` (berisi `Navbar` dan area konten).
 
 ## 4. Peta Halaman dan Hak Akses
@@ -73,7 +73,7 @@ Didefinisikan di `src/App.jsx`.
 |---|---|---|
 | `/` | Home (daftar produk) | Publik |
 | `/products/:id` | Detail produk | Publik |
-| `/cart` | Keranjang | Publik |
+| `/ranjang` | Keranjang (`/cart` dialihkan ke sini) | Publik |
 | `/login` | Login | Publik |
 | `/register` | Daftar | Publik |
 | `/users` | Daftar pengguna | Wajib login |
@@ -195,9 +195,9 @@ File: `src/pages/ProductDetail.jsx`, endpoint `GET /api/products/:id`.
 
 ### 6.3 Keranjang
 
-File: `src/context/KartuContext.jsx` (hook `useKartu`) dan `src/pages/Kartu.jsx`. Nama file dan identifier memakai "Kartu", tetapi URL tetap `/cart` dan kunci localStorage tetap `marketplace_cart`.
+File: `src/context/RanjangContext.jsx` (hook `useRanjang`) dan `src/pages/Ranjang.jsx` (CSS: `Ranjang.module.css`).
 
-Keranjang **hanya ada di browser** (tidak dikirim ke server), disimpan di `localStorage` dengan kunci `marketplace_cart`.
+Keranjang **hanya ada di browser** (tidak dikirim ke server), disimpan di `localStorage` dengan kunci `marketplace_ranjang`.
 
 | Aksi | Perilaku |
 |---|---|
@@ -208,7 +208,7 @@ Keranjang **hanya ada di browser** (tidak dikirim ke server), disimpan di `local
 | `count` | Total jumlah semua item (untuk lencana Navbar) |
 | `total` | Jumlah dari `qty x harga` tiap item |
 
-Di halaman `/cart`:
+Di halaman `/ranjang`:
 
 - Keranjang kosong: tampil pesan "Keranjang kosong" dan tombol **Mulai belanja**.
 - Setiap item menampilkan gambar, nama (link ke detail), harga satuan, tombol − / +, tombol Hapus, dan subtotal.
@@ -299,7 +299,7 @@ Penanganan error umum:
 |---|---|---|
 | `marketplace_token` | JWT | Dibuat saat login/daftar, dihapus saat logout |
 | `marketplace_user` | Data user (tanpa password) | Sama seperti token |
-| `marketplace_cart` | Daftar `{ product, qty }` | Diperbarui tiap perubahan, dihapus saat `clear()` atau checkout |
+| `marketplace_ranjang` | Daftar `{ product, qty }` | Diperbarui tiap perubahan, dihapus saat `clear()` atau checkout |
 
 ## 11. Catatan Teknis
 

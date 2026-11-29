@@ -1,7 +1,7 @@
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import ProtectedRoute from './components/ProtectedRoute'
-import Kartu from './pages/Kartu'
+import Ranjang from './pages/Ranjang'
 import Home from './pages/Home'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
@@ -18,7 +18,8 @@ export default function App() {
         {/* Publik */}
         <Route index element={<Home />} />
         <Route path="products/:id" element={<ProductDetail />} />
-        <Route path="cart" element={<Kartu />} />
+        <Route path="ranjang" element={<Ranjang />} />
+        <Route path="cart" element={<Navigate to="/ranjang" replace />} />
         <Route path="login" element={<Login />} />
         <Route path="register" element={<Register />} />
 

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-import { useKartu } from '../context/KartuContext'
+import { useRanjang } from '../context/RanjangContext'
 import Button from './Button'
 import Container from './Container'
 import ThemeToggle from './ThemeToggle'
@@ -11,7 +11,7 @@ import styles from './Navbar.module.css'
 
 export default function Navbar() {
   const { user, isAuthenticated, isSeller, logout } = useAuth()
-  const { count } = useKartu()
+  const { count } = useRanjang()
   const [open, setOpen] = useState(false)
   const navigate = useNavigate()
   const close = () => setOpen(false)
@@ -34,7 +34,7 @@ export default function Navbar() {
 
         <nav className={cx(styles.menu, open && styles.open)}>
           <NavLink to="/" end className={linkClass} onClick={close}>Beranda</NavLink>
-          <NavLink to="/cart" className={linkClass} onClick={close}>
+          <NavLink to="/ranjang" className={linkClass} onClick={close}>
             Keranjang{count > 0 && <span className={styles.count}>{count}</span>}
           </NavLink>
           {isAuthenticated && (

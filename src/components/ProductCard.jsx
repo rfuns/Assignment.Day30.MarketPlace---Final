@@ -3,11 +3,11 @@ import Card from './Card'
 import Badge from './Badge'
 import Button from './Button'
 import { formatPrice } from '../utils/format'
-import { useKartu } from '../context/KartuContext'
+import { useRanjang } from '../context/RanjangContext'
 import styles from './ProductCard.module.css'
 
 export default function ProductCard({ product }) {
-  const { add } = useKartu()
+  const { add } = useRanjang()
   const rate = product.rating?.rate ?? 0
   return (
     <Card padding="none" hoverable className={styles.card}>

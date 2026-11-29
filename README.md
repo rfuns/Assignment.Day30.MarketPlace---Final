@@ -67,9 +67,9 @@ Catatan: `POST /auth/login` dan `POST /login` memakai handler yang sama, begitu 
 ```
 server/            Express API, auth (JWT), seed, db.json
 src/api/           client fetch + penyimpanan token
-src/context/       AuthContext, KartuContext
+src/context/       AuthContext, RanjangContext
 src/components/    Button, Card, Badge, Alert, Field, Navbar, ProductCard, Pagination, ProtectedRoute, ...
-src/pages/         Home, ProductDetail, Login, Register, Kartu, Users, UserDetail, Seller, NotFound
+src/pages/         Home, ProductDetail, Login, Register, Ranjang, Users, UserDetail, Seller, NotFound
 ```
 
 ## Pendekatan styling

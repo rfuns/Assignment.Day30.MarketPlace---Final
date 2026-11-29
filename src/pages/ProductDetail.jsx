@@ -6,13 +6,13 @@ import Badge from '../components/Badge'
 import Button from '../components/Button'
 import Card from '../components/Card'
 import Spinner from '../components/Spinner'
-import { useKartu } from '../context/KartuContext'
+import { useRanjang } from '../context/RanjangContext'
 import { formatPrice } from '../utils/format'
 import styles from './ProductDetail.module.css'
 
 export default function ProductDetail() {
   const { id } = useParams()
-  const { add } = useKartu()
+  const { add } = useRanjang()
   const [product, setProduct] = useState(null)
   const [error, setError] = useState('')
   const [qty, setQty] = useState(1)
