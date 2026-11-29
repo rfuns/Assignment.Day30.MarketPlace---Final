@@ -27,7 +27,7 @@
 .danger { background: var(--color-danger); color: #fff; }
 .danger:hover:not(:disabled) { opacity: 0.9; }
 .ghost { background: transparent; color: inherit; }
-.ghost:hover:not(:disabled) { background: rgb(0 0 0 / 0.06); }
+.ghost:hover:not(:disabled) { background: var(--hover-overlay); }
 
 .dot {
   width: 14px;

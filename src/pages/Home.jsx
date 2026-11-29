@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation, useSearchParams } from 'react-router-dom'
 import { api } from '../api/client'
 import Alert from '../components/Alert'
@@ -12,6 +12,7 @@ import { capitalize, cx } from '../utils/format'
 import styles from './Home.module.css'
 
 const PER_PAGE = 8
+const DEBOUNCE_MS = 400
 
 export default function Home() {
   const [params, setParams] = useSearchParams()
@@ -23,47 +24,69 @@ export default function Home() {
 
   const [categories, setCategories] = useState([])
   const [products, setProducts] = useState([])
+  const [total, setTotal] = useState(0)
+  const [totalPages, setTotalPages] = useState(1)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+
+  // Teks di kolom pencarian dipisah dari `q` di URL supaya API tidak dipanggil tiap ketukan.
+  const [search, setSearch] = useState(query)
+  const lastPushed = useRef(query)
+
+  // Ubah satu/lebih parameter URL; reset ke halaman 1 kecuali yang diubah adalah `page`.
+  const update = (changes) => {
+    setParams((prev) => {
+      const next = new URLSearchParams(prev)
+      Object.entries(changes).forEach(([k, v]) => (v ? next.set(k, v) : next.delete(k)))
+      if (!('page' in changes)) next.delete('page')
+      return next
+    })
+  }
 
   useEffect(() => {
     api.getCategories().then(setCategories).catch(() => {})
   }, [])
 
+  // Debounce: dorong teks ke URL (dan memicu fetch) setelah user berhenti mengetik.
+  useEffect(() => {
+    if (search === query) return
+    const timer = setTimeout(() => {
+      lastPushed.current = search
+      update({ q: search })
+    }, DEBOUNCE_MS)
+    return () => clearTimeout(timer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [search])
+
+  // Sinkronkan kolom pencarian jika `q` berubah dari luar (mis. tombol Reset filter / back).
+  useEffect(() => {
+    if (query !== lastPushed.current) {
+      lastPushed.current = query
+      setSearch(query)
+    }
+  }, [query])
+
+  // Filter, sort, dan pagination dikerjakan server; fetch ulang saat salah satunya berubah.
   useEffect(() => {
     let active = true
     setLoading(true)
     setError('')
-    const request = category ? api.getProductsByCategory(category) : api.getProducts()
-    request
-      .then((data) => active && setProducts(data))
+    api
+      .searchProducts({ category, q: query.trim(), sort, page, limit: PER_PAGE })
+      .then((data) => {
+        if (!active) return
+        setProducts(data.items)
+        setTotal(data.total)
+        setTotalPages(data.totalPages)
+      })
       .catch((e) => active && setError(e.message))
       .finally(() => active && setLoading(false))
     return () => {
       active = false
     }
-  }, [category])
+  }, [category, query, sort, page])
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    let list = q ? products.filter((p) => p.title.toLowerCase().includes(q)) : products
-    if (sort === 'price-asc') list = [...list].sort((a, b) => a.price - b.price)
-    if (sort === 'price-desc') list = [...list].sort((a, b) => b.price - a.price)
-    if (sort === 'rating') list = [...list].sort((a, b) => (b.rating?.rate ?? 0) - (a.rating?.rate ?? 0))
-    return list
-  }, [products, query, sort])
-
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE))
   const currentPage = Math.min(page, totalPages)
-  const visible = filtered.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE)
-
-  // Ubah satu/lebih parameter URL; reset ke halaman 1 kecuali yang diubah adalah `page`.
-  const update = (changes) => {
-    const next = new URLSearchParams(params)
-    Object.entries(changes).forEach(([k, v]) => (v ? next.set(k, v) : next.delete(k)))
-    if (!('page' in changes)) next.delete('page')
-    setParams(next)
-  }
 
   const goToPage = (p) => {
     update({ page: p > 1 ? String(p) : '' })
@@ -75,7 +98,7 @@ export default function Home() {
       <Alert type="info">{location.state?.denied}</Alert>
       <PageHeader
         title="Semua Produk"
-        subtitle={loading ? 'Memuat...' : `${filtered.length} produk ditemukan`}
+        subtitle={loading && products.length === 0 ? 'Memuat...' : `${total} produk ditemukan`}
       />
 
       <div className={styles.toolbar}>
@@ -83,8 +106,8 @@ export default function Home() {
           type="search"
           placeholder="Cari produk..."
           aria-label="Cari produk"
-          value={query}
-          onChange={(e) => update({ q: e.target.value })}
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
           className={styles.search}
         />
         <Field
@@ -118,22 +141,22 @@ export default function Home() {
       </div>
 
       <Alert>{error}</Alert>
-      {loading ? (
+      {loading && products.length === 0 ? (
         <Spinner />
-      ) : visible.length === 0 && !error ? (
+      ) : products.length === 0 && !error ? (
         <div className={styles.empty}>
           <p>Tidak ada produk yang cocok.</p>
           <Button variant="secondary" onClick={() => setParams({})}>Reset filter</Button>
         </div>
       ) : (
-        <div className={styles.grid}>
-          {visible.map((p) => (
+        <div className={styles.grid} style={{ opacity: loading ? 0.5 : 1, transition: 'opacity 0.15s' }}>
+          {products.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
         </div>
       )}
 
-      {!loading && <Pagination page={currentPage} totalPages={totalPages} onChange={goToPage} />}
+      {products.length > 0 && <Pagination page={currentPage} totalPages={totalPages} onChange={goToPage} />}
     </>
   )
 }

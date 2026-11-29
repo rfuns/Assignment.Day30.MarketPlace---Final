@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 
-const CartContext = createContext(null)
+const KartuContext = createContext(null)
 const KEY = 'marketplace_cart'
 
 const read = () => {
@@ -11,7 +11,7 @@ const read = () => {
   }
 }
 
-export function CartProvider({ children }) {
+export function KartuProvider({ children }) {
   const [items, setItems] = useState(read) // [{ product, qty }]
 
   useEffect(() => localStorage.setItem(KEY, JSON.stringify(items)), [items])
@@ -46,8 +46,8 @@ export function CartProvider({ children }) {
     }),
     [items, add, setQty, remove, clear],
   )
-  return <CartContext.Provider value={value}>{children}</CartContext.Provider>
+  return <KartuContext.Provider value={value}>{children}</KartuContext.Provider>
 }
 
 // eslint-disable-next-line react-refresh/only-export-components
-export const useCart = () => useContext(CartContext)
+export const useKartu = () => useContext(KartuContext)

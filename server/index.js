@@ -28,6 +28,27 @@ api.get('/products/categories', (_req, res) => {
   res.json([...new Set(products.map((p) => p.category))])
 })
 
+// Filter + sort + pagination di server.
+// Query: category, q, sort (price-asc | price-desc | rating), page, limit
+api.get('/products/search', (req, res) => {
+  const { category = '', q = '', sort = '' } = req.query
+  const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 8))
+  let { products } = load()
+
+  if (category) products = products.filter((p) => p.category.toLowerCase() === String(category).toLowerCase())
+  const term = String(q).trim().toLowerCase()
+  if (term) products = products.filter((p) => p.title.toLowerCase().includes(term))
+
+  if (sort === 'price-asc') products = [...products].sort((a, b) => a.price - b.price)
+  else if (sort === 'price-desc') products = [...products].sort((a, b) => b.price - a.price)
+  else if (sort === 'rating') products = [...products].sort((a, b) => (b.rating?.rate ?? 0) - (a.rating?.rate ?? 0))
+
+  const total = products.length
+  const totalPages = Math.max(1, Math.ceil(total / limit))
+  const page = Math.min(Math.max(1, Number(req.query.page) || 1), totalPages)
+  res.json({ items: products.slice((page - 1) * limit, page * limit), total, page, totalPages })
+})
+
 api.get('/products/category/:name', (req, res) => {
   const { products } = load()
   res.json(products.filter((p) => p.category.toLowerCase() === req.params.name.toLowerCase()))

@@ -2,12 +2,12 @@ import { Link } from 'react-router-dom'
 import Button from '../components/Button'
 import Card from '../components/Card'
 import PageHeader from '../components/PageHeader'
-import { useCart } from '../context/CartContext'
+import { useKartu } from '../context/KartuContext'
 import { formatPrice } from '../utils/format'
-import styles from './Cart.module.css'
+import styles from './Kartu.module.css'
 
-export default function Cart() {
-  const { items, setQty, remove, clear, total } = useCart()
+export default function Kartu() {
+  const { items, setQty, remove, clear, total } = useKartu()
 
   if (items.length === 0) {
     return (

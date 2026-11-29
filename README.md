@@ -24,7 +24,8 @@ Seller pertama kali bisa juga dibuat lewat halaman **Daftar** (pilih "Seller").
 
 ## Fitur utama
 
-- Daftar produk, detail produk, filter kategori, pencarian, dan pengurutan.
+- Daftar produk, detail produk, filter kategori, pencarian (dengan debounce 400 ms), dan pengurutan. Semuanya diproses server lewat `GET /products/search`.
+- **Pagination** di Home (8 produk per halaman, dipotong di server, tersimpan di URL `?page=`).
 - Login & register, token JWT disimpan di `localStorage` dan dikirim sebagai `Authorization: Bearer <token>`.
 - **Protected routes**: `/users` dan `/users/:id` (wajib login), `/seller` (wajib login sebagai seller). Akses tanpa login dialihkan ke `/login` lalu kembali ke halaman tujuan setelah berhasil login.
 - Dashboard seller: tambah, ubah, dan hapus produk (POST/PUT/DELETE tersimpan ke database).
@@ -39,6 +40,7 @@ Database: `server/db.json` (dibuat oleh `server/seed.js`). Semua endpoint berada
 | ------ | ---- | ---------- | ---- |
 | GET | `/products` | Daftar produk | - |
 | GET | `/products/:id` | Detail produk | - |
+| GET | `/products/search` | Filter + urut + paginasi (`category`, `q`, `sort`, `page`, `limit`) | - |
 | GET | `/products/categories` | Daftar kategori | - |
 | GET | `/products/category/:name` | Produk per kategori | - |
 | POST | `/products` | Tambah produk | Seller |
@@ -65,9 +67,9 @@ Catatan: `POST /auth/login` dan `POST /login` memakai handler yang sama, begitu 
 ```
 server/            Express API, auth (JWT), seed, db.json
 src/api/           client fetch + penyimpanan token
-src/context/       AuthContext, CartContext
+src/context/       AuthContext, KartuContext
 src/components/    Button, Card, Badge, Alert, Field, Navbar, ProductCard, Pagination, ProtectedRoute, ...
-src/pages/         Home, ProductDetail, Login, Register, Cart, Users, UserDetail, Seller, NotFound
+src/pages/         Home, ProductDetail, Login, Register, Kartu, Users, UserDetail, Seller, NotFound
 ```
 
 ## Pendekatan styling

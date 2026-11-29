@@ -41,6 +41,11 @@ export const api = {
   getProduct: (id) => request(`/products/${id}`),
   getCategories: () => request('/products/categories'),
   getProductsByCategory: (name) => request(`/products/category/${encodeURIComponent(name)}`),
+  searchProducts: ({ category, q, sort, page, limit } = {}) => {
+    const qs = new URLSearchParams()
+    Object.entries({ category, q, sort, page, limit }).forEach(([k, v]) => v && qs.set(k, v))
+    return request(`/products/search?${qs}`)
+  },
   createProduct: (body) => request('/products', { method: 'POST', body, auth: true }),
   updateProduct: (id, body) => request(`/products/${id}`, { method: 'PUT', body, auth: true }),
   deleteProduct: (id) => request(`/products/${id}`, { method: 'DELETE', auth: true }),

@@ -1,7 +1,7 @@
 import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import ProtectedRoute from './components/ProtectedRoute'
-import Cart from './pages/Cart'
+import Kartu from './pages/Kartu'
 import Home from './pages/Home'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
@@ -18,7 +18,7 @@ export default function App() {
         {/* Publik */}
         <Route index element={<Home />} />
         <Route path="products/:id" element={<ProductDetail />} />
-        <Route path="cart" element={<Cart />} />
+        <Route path="cart" element={<Kartu />} />
         <Route path="login" element={<Login />} />
         <Route path="register" element={<Register />} />
 

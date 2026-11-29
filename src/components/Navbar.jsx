@@ -1,15 +1,17 @@
 import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-import { useCart } from '../context/CartContext'
+import { useKartu } from '../context/KartuContext'
 import Button from './Button'
 import Container from './Container'
+import ThemeToggle from './ThemeToggle'
+import logo from '../assets/DIBIMBING.png'
 import { cx } from '../utils/format'
 import styles from './Navbar.module.css'
 
 export default function Navbar() {
   const { user, isAuthenticated, isSeller, logout } = useAuth()
-  const { count } = useCart()
+  const { count } = useKartu()
   const [open, setOpen] = useState(false)
   const navigate = useNavigate()
   const close = () => setOpen(false)
@@ -25,21 +27,13 @@ export default function Navbar() {
     <header className={styles.header}>
       <Container className={styles.bar}>
         <Link to="/" className={styles.brand} onClick={close}>
-          🛍️ Market<span>Place</span>
+          <img src={logo} alt="" className={styles.logo} />
+          <span className={styles.name}>Market<span>Place</span></span>
         </Link>
 
-        <button
-          type="button"
-          className={styles.toggle}
-          aria-expanded={open}
-          aria-label="Buka menu"
-          onClick={() => setOpen((o) => !o)}
-        >
-          {open ? '✕' : '☰'}
-        </button>
 
         <nav className={cx(styles.menu, open && styles.open)}>
-          <NavLink to="/" end className={linkClass} onClick={close}>Home</NavLink>
+          <NavLink to="/" end className={linkClass} onClick={close}>Beranda</NavLink>
           <NavLink to="/cart" className={linkClass} onClick={close}>
             Keranjang{count > 0 && <span className={styles.count}>{count}</span>}
           </NavLink>
@@ -58,12 +52,25 @@ export default function Navbar() {
               </>
             ) : (
               <>
-                <Button to="/login" variant="secondary" size="sm" onClick={close}>Login</Button>
+                <Button to="/login" variant="secondary" size="sm" onClick={close}>Masuk</Button>
                 <Button to="/register" size="sm" onClick={close}>Daftar</Button>
               </>
             )}
           </div>
         </nav>
+
+        <div className={styles.tools}>
+          <ThemeToggle />
+          <button
+            type="button"
+            className={styles.toggle}
+            aria-expanded={open}
+            aria-label="Buka menu"
+            onClick={() => setOpen((o) => !o)}
+          >
+            {open ? '✕' : '☰'}
+          </button>
+        </div>
       </Container>
     </header>
   )
