@@ -62,15 +62,6 @@ Database: `server/db.json` (dibuat oleh `server/seed.js`). Semua endpoint berada
 
 Catatan: `POST /auth/login` dan `POST /login` memakai handler yang sama, begitu juga `/register` dan `/auth/register`.
 
-## Struktur
-
-```
-server/            Express API, auth (JWT), seed, db.json
-src/api/           client fetch + penyimpanan token
-src/context/       AuthContext, RanjangContext
-src/components/    Button, Card, Badge, Alert, Field, Navbar, ProductCard, Pagination, ProtectedRoute, ...
-src/pages/         Home, ProductDetail, Login, Register, Ranjang, Users, UserDetail, Seller, NotFound
-```
 ## Fitur tambahan di luar requirement
 
 - Keranjang belanja (tersimpan di `localStorage`) dengan ubah jumlah, hapus, dan checkout simulasi.
