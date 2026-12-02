@@ -466,6 +466,43 @@ Setelah login sukses, pengguna diarahkan ke halaman detail produk yang semula di
 
 ---
 
+### [Perubahan 6] ThemeToggle — Tampilan Dua Opsi Light & Dark
+
+**File diubah:** `src/components/ThemeToggle.jsx`, `src/components/ThemeToggle.module.css`
+
+**Deskripsi:** Tombol tunggal "🌙 Dark / ☀️ Light" diganti menjadi dua opsi berdampingan dengan tickmark:
+
+```
+☑ 🌞 Light    ☐ 🌙 Dark   ← saat mode Light aktif
+☐ 🌞 Light    ☑ 🌙 Dark   ← saat mode Dark aktif
+```
+
+- Tickmark `☑` berwarna `--color-primary` (oranye) = opsi yang sedang aktif.
+- Tickmark `☐` berwarna `--color-muted` (abu) = opsi yang tidak aktif.
+- Klik salah satu langsung menerapkan tema dan menyimpan pilihan ke `localStorage`.
+- Tidak ada tombol "toggle" — setiap opsi adalah pilihan eksplisit.
+
+---
+
+### [Perubahan 7] Proteksi Klik Produk di CategoryCarousel — Wajib Login
+
+**File diubah:** `src/components/CategoryCarousel.jsx`
+
+**Deskripsi:** Produk yang tampil di carousel (`CategoryCarousel`) sekarang memerlukan login untuk diklik. Tidak ada ikon 🔒 atau overlay di gambar carousel — tampilan tetap bersih.
+
+Perubahan teknis:
+- `<Link>` diganti `<a>` biasa dengan handler `onClick`.
+- Handler `handleCardClick(e, productId)` memeriksa `isAuthenticated`:
+  - Sudah login → navigasi berjalan normal ke `/products/:id`.
+  - Belum login → `e.preventDefault()` + `navigate('/login', { state: { from: '/products/:id' } })`.
+
+| Kondisi | Klik produk di carousel |
+|---|---|
+| Sudah login | Langsung masuk ke `/products/:id` |
+| Belum login | Redirect ke `/login`, setelah login diarahkan ke `/products/:id` |
+
+---
+
 ## 13. Catatan Teknis
 
 - Seluruh data (produk dan user) disimpan di satu file JSON yang dibaca dan ditulis penuh setiap request. Cukup untuk belajar atau demo, tetapi tidak cocok untuk banyak pengguna bersamaan.

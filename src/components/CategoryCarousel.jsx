@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { api } from '../api/client'
 import { formatPrice } from '../utils/format'
+import { useAuth } from '../context/AuthContext'
 import styles from './CategoryCarousel.module.css'
 
 /**
@@ -12,12 +13,21 @@ import styles from './CategoryCarousel.module.css'
  *   category — string kategori aktif, '' = semua produk
  */
 export default function CategoryCarousel({ category }) {
+  const { isAuthenticated } = useAuth()
+  const navigate = useNavigate()
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
   const trackRef = useRef(null)
   const animRef = useRef(null)
   const posRef = useRef(0)
   const pausedRef = useRef(false)
+
+  const handleCardClick = (e, productId) => {
+    if (!isAuthenticated) {
+      e.preventDefault()
+      navigate('/login', { state: { from: `/products/${productId}` } })
+    }
+  }
 
   /* ── Fetch produk saat kategori berubah ── */
   useEffect(() => {
@@ -101,12 +111,13 @@ export default function CategoryCarousel({ category }) {
           {doubled.map((p, i) => {
             const rate = p.rating?.rate ?? 0
             return (
-              <Link
+              <a
                 key={`${p.id}-${i}`}
-                to={`/products/${p.id}`}
+                href={`/products/${p.id}`}
                 className={styles.card}
                 tabIndex={i >= items.length ? -1 : 0}
                 aria-hidden={i >= items.length}
+                onClick={(e) => handleCardClick(e, p.id)}
               >
                 <div className={styles.imageWrap}>
                   <img
@@ -123,7 +134,7 @@ export default function CategoryCarousel({ category }) {
                     <span className={styles.rating}>★ {rate.toFixed(1)}</span>
                   </div>
                 </div>
-              </Link>
+              </a>
             )
           })}
         </div>
