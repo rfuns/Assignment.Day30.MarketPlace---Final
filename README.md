@@ -105,3 +105,10 @@ Hash password memakai `crypto.scrypt` bawaan Node.js.
 - Password di-hash (scrypt), token JWT berlaku 12 jam.
 - Perubahan produk dari dashboard seller benar-benar tersimpan di database (berbeda dengan FakeStoreAPI asli yang hanya simulasi).
 - Halaman 404, loading spinner, dan pesan error di setiap proses.
+
+## Ada Tambahan Review berdasarkan Day 36 - 02 Desember 2026
+• Saat pertama kali masuk web seharusnya yang aktif hanya category aja yang sekarang ini yang search juga ikut harusnya tidak dan jika nti dipilih search baru aktif.
+• Yang penambahan product baru dari seller jika tidak ada gambar seharusnya tidak bisa di add krn akan mengecewakan pembeli.
+• Jika belum login seharusnya tidak bisa menambah keranjang atau bisa nambah ke keranjang tp saat checkout maka harus dilarikan/diarahkan ke login dahulu jika belum daftar maka daftar dulu.
+• Mode Dark dan Light dibuatkan sejajar.
+• Urutan utk sort product dibuat sesuai dengan line chart atau garis makin ke kanan makin mahal dari sisi harga dan makin tinggi dari rating.
