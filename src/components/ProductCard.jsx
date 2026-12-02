@@ -1,19 +1,50 @@
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import Card from './Card'
 import Badge from './Badge'
 import Button from './Button'
 import { formatPrice } from '../utils/format'
 import { useRanjang } from '../context/RanjangContext'
+import { useAuth } from '../context/AuthContext'
 import styles from './ProductCard.module.css'
 
 export default function ProductCard({ product }) {
   const { add } = useRanjang()
+  const { isAuthenticated } = useAuth()
+  const navigate = useNavigate()
   const rate = product.rating?.rate ?? 0
+
+  // Intercept klik produk — wajib login
+  const handleCardClick = (e) => {
+    if (!isAuthenticated) {
+      e.preventDefault()
+      navigate('/login', { state: { from: `/products/${product.id}` } })
+    }
+  }
+
+  // Intercept tombol keranjang — wajib login
+  const handleAddToCart = () => {
+    if (!isAuthenticated) {
+      navigate('/login', { state: { from: `/products/${product.id}` } })
+      return
+    }
+    add(product)
+  }
+
   return (
     <Card padding="none" hoverable className={styles.card}>
-      <Link to={`/products/${product.id}`} className={styles.link}>
+      <a
+        href={`/products/${product.id}`}
+        className={styles.link}
+        onClick={handleCardClick}
+        aria-label={product.title}
+      >
         <div className={styles.imageWrap}>
           <img src={product.image} alt={product.title} loading="lazy" className={styles.image} />
+          {!isAuthenticated && (
+            <div className={styles.lockOverlay}>
+              <span className={styles.lockIcon}>🔒</span>
+            </div>
+          )}
         </div>
         <div className={styles.body}>
           <Badge tone="primary">{product.category}</Badge>
@@ -25,9 +56,11 @@ export default function ProductCard({ product }) {
             </span>
           </div>
         </div>
-      </Link>
+      </a>
       <div className={styles.footer}>
-        <Button fullWidth size="sm" onClick={() => add(product)}>+ Keranjang</Button>
+        <Button fullWidth size="sm" onClick={handleAddToCart}>
+          {isAuthenticated ? '+ Keranjang' : '🔒 Login untuk Beli'}
+        </Button>
       </div>
     </Card>
   )

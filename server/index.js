@@ -41,6 +41,7 @@ api.get('/products/search', (req, res) => {
 
   if (sort === 'price-asc') products = [...products].sort((a, b) => a.price - b.price)
   else if (sort === 'price-desc') products = [...products].sort((a, b) => b.price - a.price)
+  else if (sort === 'rating-asc') products = [...products].sort((a, b) => (a.rating?.rate ?? 0) - (b.rating?.rate ?? 0))
   else if (sort === 'rating') products = [...products].sort((a, b) => (b.rating?.rate ?? 0) - (a.rating?.rate ?? 0))
 
   const total = products.length

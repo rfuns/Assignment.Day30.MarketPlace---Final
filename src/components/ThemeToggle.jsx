@@ -3,35 +3,52 @@ import styles from './ThemeToggle.module.css'
 
 const KEY = 'marketplace_theme'
 
-// Tema awal sudah dipasang oleh skrip kecil di index.html (sebelum React tampil),
-// jadi di sini cukup membaca atribut data-theme pada <html>.
 const current = () => document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
+
+const apply = (next) => {
+  document.documentElement.dataset.theme = next
+  try { localStorage.setItem(KEY, next) } catch { /* private browsing */ }
+}
 
 export default function ThemeToggle() {
   const [theme, setTheme] = useState(current)
-  const isDark = theme === 'dark'
 
-  const toggle = () => {
-    const next = isDark ? 'light' : 'dark'
-    document.documentElement.dataset.theme = next
-    try {
-      localStorage.setItem(KEY, next)
-    } catch {
-      /* penyimpanan tidak tersedia: tema tetap berlaku untuk sesi ini */
-    }
+  const select = (next) => {
+    apply(next)
     setTheme(next)
   }
 
   return (
-    <button
-      type="button"
-      className={styles.btn}
-      onClick={toggle}
-      aria-pressed={isDark}
-      aria-label={isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}
-      title={isDark ? 'Mode terang' : 'Mode gelap'}
-    >
-      {isDark ? '☀️' : '🌙'}
-    </button>
+    <div className={styles.wrap} role="group" aria-label="Pilih tema tampilan">
+      {/* Light */}
+      <button
+        type="button"
+        className={styles.option}
+        aria-pressed={theme === 'light'}
+        onClick={() => select('light')}
+        title="Mode terang"
+      >
+        <span className={styles.tick} data-active={theme === 'light'}>
+          {theme === 'light' ? '☑' : '☐'}
+        </span>
+        <span className={styles.icon}>🌞</span>
+        <span className={styles.label}>Light</span>
+      </button>
+
+      {/* Dark */}
+      <button
+        type="button"
+        className={styles.option}
+        aria-pressed={theme === 'dark'}
+        onClick={() => select('dark')}
+        title="Mode gelap"
+      >
+        <span className={styles.tick} data-active={theme === 'dark'}>
+          {theme === 'dark' ? '☑' : '☐'}
+        </span>
+        <span className={styles.icon}>🌙</span>
+        <span className={styles.label}>Dark</span>
+      </button>
+    </div>
   )
 }
