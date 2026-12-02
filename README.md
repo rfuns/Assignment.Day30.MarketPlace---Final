@@ -71,30 +71,6 @@ src/context/       AuthContext, RanjangContext
 src/components/    Button, Card, Badge, Alert, Field, Navbar, ProductCard, Pagination, ProtectedRoute, ...
 src/pages/         Home, ProductDetail, Login, Register, Ranjang, Users, UserDetail, Seller, NotFound
 ```
-
-## Pendekatan styling
-
-- **CSS Modules per komponen** (`Button.module.css`, `Card.module.css`, dst.). `index.css` hanya berisi design token (warna, radius, font, spacing) dan reset.
-- **Dynamic styling lewat props/state**: `Button` (`variant`, `size`, `fullWidth`, `loading`), `Card` (`padding`, `hoverable`), `Badge` (`tone`), `Alert` (`type`), chip kategori aktif, tombol halaman aktif, menu mobile terbuka (`open`).
-- **Reusable component**: Button, Card, Container, Badge, Alert, Spinner, Field, Pagination, PageHeader, ProductCard, Navbar.
-- Tidak ada HTML statis di luar komponen React; semua halaman disusun dari komponen.
-- Layout memakai `Container` (max-width + padding), CSS grid/flex, `min-width: 0` dan `overflow-wrap` untuk mencegah overflow, serta breakpoint 820px, 600px, dan 380px.
-
-## Library yang digunakan
-
-| Library | Fungsi |
-| ------- | ------ |
-| [react](https://react.dev/) & react-dom | Frontend framework |
-| [react-router-dom](https://reactrouter.com/) | Routing, protected routes, query string |
-| [vite](https://vite.dev/) & @vitejs/plugin-react | Dev server & bundler (proxy `/api` ke Express) |
-| [express](https://expressjs.com/) | Server API mock |
-| [cors](https://github.com/expressjs/cors) | CORS untuk API |
-| [jsonwebtoken](https://github.com/auth0/node-jsonwebtoken) | Pembuatan & verifikasi token |
-| [concurrently](https://github.com/open-cli-tools/concurrently) | Menjalankan API dan web dengan satu perintah |
-| [oxlint](https://oxc.rs/docs/guide/usage/linter) | Linter |
-
-Hash password memakai `crypto.scrypt` bawaan Node.js.
-
 ## Fitur tambahan di luar requirement
 
 - Keranjang belanja (tersimpan di `localStorage`) dengan ubah jumlah, hapus, dan checkout simulasi.
