@@ -229,16 +229,17 @@
       }
     },
     {
-      "id": 20,
-      "title": "DANVOUY Womens T Shirt Casual Cotton Short",
-      "price": 12.99,
-      "description": "95%Cotton,5%Spandex, Features: Casual, Short Sleeve, Letter Print,V-Neck,Fashion Tees, The fabric is soft and has some stretch., Occasion: Casual/Office/Beach/School/Home/Street. Season: Spring,Summer,Autumn,Winter.",
-      "category": "women's clothing",
-      "image": "https://fakestoreapi.com/img/61pHAEJ4NML._AC_UX679_t.png",
+      "id": 21,
+      "title": "Pack of 3 Men's Print T-Shirts - Black Burgundy Grey",
+      "price": 59.67,
+      "description": "These easy-care t-shirts are ideal for all your sporty activities. Made from flowy polyester fabric (approx. 160 g/m²), they dry quickly and do not need ironing! They also come with a stylish sports print on the front, and have a loose cut with a ribbed crew neck, short sleeves and a straight hem with double topstitching. 100% polyester. Back length: approx. 29.1 in/74 cm for UK size M. Machine wash at 30°C. Colour: black, burgundy and light grey - Ref.: K7109",
+      "category": "men's clothing",
+      "image": "https://media.atlasformen.com/webmedia/1080by1242/fb/7f/bb/fb7fbb40d422147d683069317bd87ccc.jpg",
       "rating": {
-        "rate": 3.6,
-        "count": 145
-      }
+        "rate": 0,
+        "count": 0
+      },
+      "sellerId": 1
     }
   ],
   "users": [

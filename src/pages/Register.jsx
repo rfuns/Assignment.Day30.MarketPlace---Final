@@ -40,11 +40,11 @@ export default function Register() {
           <h1 className={styles.title}>Buat Akun</h1>
           <Alert>{error}</Alert>
           <div className={styles.row}>
-            <Field label="Nama depan" value={form.first_name} onChange={set('first_name')} />
-            <Field label="Nama belakang" value={form.last_name} onChange={set('last_name')} />
+            <Field label="Nama depan" value={form.first_name} onChange={set('first_name')} placeholder = "nama depan anda" />
+            <Field label="Nama belakang" value={form.last_name} onChange={set('last_name')} placeholder = "nama belakang anda" />
           </div>
-          <Field label="Email" type="email" autoComplete="email" value={form.email} onChange={set('email')} />
-          <Field label="Password" type="password" autoComplete="new-password" value={form.password} onChange={set('password')} />
+          <Field label="Email" type="email" autoComplete="email" value={form.email} onChange={set('email')} placeholder = "xxxx.@gmail.com" />
+          <Field label="Password" type="password" autoComplete="new-password" value={form.password} onChange={set('password')} placeholder = "min 6 karakter"/>
           <Field label="Daftar sebagai" as="select" value={form.role} onChange={set('role')}>
             <option value="buyer">Pembeli</option>
             <option value="seller">Seller</option>

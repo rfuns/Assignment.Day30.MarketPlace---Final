@@ -42,8 +42,8 @@ export default function Login() {
           <h1 className={styles.title}>Masuk</h1>
           {location.state?.from && <Alert type="info">Silakan login untuk membuka halaman tersebut.</Alert>}
           <Alert>{error}</Alert>
-          <Field label="Username atau Email" autoComplete="username" value={form.identity} onChange={set('identity')} />
-          <Field label="Password" type="password" autoComplete="current-password" value={form.password} onChange={set('password')} />
+          <Field label="Username atau Email" autoComplete="username" value={form.identity} onChange={set('identity')} placeholder = "Username atau Email yang terdaftar" />
+          <Field label="Password" type="password" autoComplete="current-password" value={form.password} onChange={set('password')} placeholder = "Password yang terdaftar" />
           <Button type="submit" size="lg" fullWidth loading={loading}>Login</Button>
           <p className={styles.hint}>
             Akun demo seller: <code>johnd</code> / <code>m38rmF$</code>

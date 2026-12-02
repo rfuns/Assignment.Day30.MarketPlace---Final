@@ -23,13 +23,13 @@ export default function App() {
         <Route path="login" element={<Login />} />
         <Route path="register" element={<Register />} />
 
-        {/* Wajib login (token) */}
+        {/* login (token) */}
         <Route element={<ProtectedRoute />}>
           <Route path="users" element={<Users />} />
           <Route path="users/:id" element={<UserDetail />} />
         </Route>
 
-        {/* Wajib login sebagai seller */}
+        {/* login sebagai seller */}
         <Route element={<ProtectedRoute role="seller" />}>
           <Route path="seller" element={<Seller />} />
         </Route>
@@ -37,5 +37,5 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
-  )
-}
+  )   
+} 

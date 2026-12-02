@@ -103,3 +103,8 @@ h3,
 p {
   margin: 0;
 }
+
+input::placeholder {
+  font-size: 12px;
+  font-style: italic;
+}
