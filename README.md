@@ -1,3 +1,6 @@
+# Deployment (sesuai Assignment Day 35)
+https://assignmentday30marketplacemerfan.netlify.app/
+
 # MarketPlace (Sesuai dengan Assignment Day 30)
 
 Aplikasi marketplace berbasis dengan database JSON lokal.
