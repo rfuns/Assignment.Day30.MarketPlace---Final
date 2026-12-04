@@ -1,8 +1,6 @@
 import crypto from 'node:crypto'
 import jwt from 'jsonwebtoken'
 
-const SECRET = process.env.JWT_SECRET || 'marketplace-dev-secret'
-
 export function hashPassword(password) {
   const salt = crypto.randomBytes(16).toString('hex')
   const hash = crypto.scryptSync(String(password), salt, 32).toString('hex')
@@ -17,19 +15,25 @@ export function verifyPassword(password, stored) {
   return expected.length === test.length && crypto.timingSafeEqual(test, expected)
 }
 
-export const signToken = (user) =>
-  jwt.sign({ sub: user.id, role: user.role }, SECRET, { expiresIn: '12h' })
+export function createAuth(getSigningKey) {
+  let signingKey
+  const getKey = async () => (signingKey ??= await getSigningKey())
 
-// Middleware: wajib token. Format header: Authorization: Bearer <token>
-export function requireAuth(req, res, next) {
-  const header = req.headers.authorization || ''
-  const token = header.startsWith('Bearer ') ? header.slice(7) : null
-  if (!token) return res.status(401).json({ error: 'Token tidak ditemukan' })
-  try {
-    req.auth = jwt.verify(token, SECRET)
-    next()
-  } catch {
-    res.status(401).json({ error: 'Token tidak valid atau kedaluwarsa' })
+  return {
+    signToken: async (user) =>
+      jwt.sign({ sub: user.id, role: user.role }, await getKey(), { expiresIn: '12h' }),
+    async requireAuth(req, res, next) {
+      const header = req.headers.authorization || ''
+      const token = header.startsWith('Bearer ') ? header.slice(7) : null
+      if (!token) return res.status(401).json({ error: 'Token tidak ditemukan' })
+      const key = await getKey()
+      try {
+        req.auth = jwt.verify(token, key, { algorithms: ['HS256'] })
+        next()
+      } catch {
+        res.status(401).json({ error: 'Token tidak valid atau kedaluwarsa' })
+      }
+    },
   }
 }
 
