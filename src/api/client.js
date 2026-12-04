@@ -28,10 +28,11 @@ async function request(path, { method = 'GET', body, auth = false } = {}) {
       body: body !== undefined ? JSON.stringify(body) : undefined,
     })
   } catch {
-    throw new ApiError('Tidak dapat terhubung ke server. Pastikan "npm run dev" berjalan.', 0)
+    throw new ApiError('Tidak dapat terhubung ke server. Silakan coba lagi.', 0)
   }
   const data = await res.json().catch(() => null)
   if (!res.ok) throw new ApiError(data?.error || `Request gagal (${res.status})`, res.status)
+  if (data === null) throw new ApiError('Server tidak mengembalikan data yang valid.', res.status)
   return data
 }
 

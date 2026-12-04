@@ -22,6 +22,10 @@ Akun demo (dari data seed):
 
 Seller pertama kali bisa juga dibuat lewat halaman **Daftar** (pilih "Seller").
 
+## Deploy di Netlify
+
+Netlify menerbitkan `dist` dan menjalankan Express untuk `/api` lewat Netlify Server. Netlify menerapkan migrasi PostgreSQL secara otomatis untuk mengisi katalog awal dan menyimpan akun serta perubahan produk. Akun demo dari `server/db.json` hanya tersedia saat pengembangan lokal; gunakan halaman **Daftar** untuk membuat akun di situs Netlify.
+
 ## Fitur utama
 
 - Daftar produk, detail produk, filter kategori, pencarian (dengan debounce 400 ms), dan pengurutan. Semuanya diproses server lewat `GET /products/search`.
@@ -32,7 +36,7 @@ Seller pertama kali bisa juga dibuat lewat halaman **Daftar** (pilih "Seller").
 
 ## Database & Endpoint
 
-Database: `server/db.json` (dibuat oleh `server/seed.js`). Semua endpoint berada di bawah `/api`.
+Database lokal: `server/db.json` (dibuat oleh `server/seed.js`). Database di Netlify: PostgreSQL. Semua endpoint berada di bawah `/api`.
 
 ### Endpoint FakeStoreAPI
 
