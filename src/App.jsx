@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import Layout from './components/Layout'
 import ProtectedRoute from './components/ProtectedRoute'
 import Ranjang from './pages/Ranjang'
@@ -13,29 +14,32 @@ import Users from './pages/Users'
 
 export default function App() {
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        {/* Publik */}
-        <Route index element={<Home />} />
-        <Route path="products/:id" element={<ProductDetail />} />
-        <Route path="ranjang" element={<Ranjang />} />
-        <Route path="cart" element={<Navigate to="/ranjang" replace />} />
-        <Route path="login" element={<Login />} />
-        <Route path="register" element={<Register />} />
+    <>
+      <Routes>
+        <Route element={<Layout />}>
+          {/* Publik */}
+          <Route index element={<Home />} />
+          <Route path="products/:id" element={<ProductDetail />} />
+          <Route path="ranjang" element={<Ranjang />} />
+          <Route path="cart" element={<Navigate to="/ranjang" replace />} />
+          <Route path="login" element={<Login />} />
+          <Route path="register" element={<Register />} />
 
-        {/* login (token) */}
-        <Route element={<ProtectedRoute />}>
-          <Route path="users" element={<Users />} />
-          <Route path="users/:id" element={<UserDetail />} />
+          {/* login (token) */}
+          <Route element={<ProtectedRoute />}>
+            <Route path="users" element={<Users />} />
+            <Route path="users/:id" element={<UserDetail />} />
+          </Route>
+
+          {/* login sebagai seller */}
+          <Route element={<ProtectedRoute role="seller" />}>
+            <Route path="seller" element={<Seller />} />
+          </Route>
+
+          <Route path="*" element={<NotFound />} />
         </Route>
-
-        {/* login sebagai seller */}
-        <Route element={<ProtectedRoute role="seller" />}>
-          <Route path="seller" element={<Seller />} />
-        </Route>
-
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+      </Routes>
+      <SpeedInsights />
+    </>
   )   
 } 
