@@ -31,7 +31,7 @@ export function AuthProvider({ children }) {
     setUser(null)
   }, [])
 
-  // Token kedaluwarsa/tidak valid -> keluar otomatis
+  // Token tidak valid maka keluar outomatis
   useEffect(() => {
     if (!user) return
     api.getUser(user.id).catch((e) => e.status === 401 && logout())
@@ -44,5 +44,5 @@ export function AuthProvider({ children }) {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
+
 export const useAuth = () => useContext(AuthContext)
