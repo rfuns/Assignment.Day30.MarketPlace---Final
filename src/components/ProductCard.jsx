@@ -13,7 +13,7 @@ export default function ProductCard({ product }) {
   const navigate = useNavigate()
   const rate = product.rating?.rate ?? 0
 
-  // Intercept klik produk — wajib login
+
   const handleCardClick = (e) => {
     if (!isAuthenticated) {
       e.preventDefault()
@@ -21,7 +21,7 @@ export default function ProductCard({ product }) {
     }
   }
 
-  // Intercept tombol keranjang — wajib login
+
   const handleAddToCart = () => {
     if (!isAuthenticated) {
       navigate('/login', { state: { from: `/products/${product.id}` } })
@@ -45,6 +45,7 @@ export default function ProductCard({ product }) {
               <span className={styles.lockIcon}>🔒</span>
             </div>
           )}
+
         </div>
         <div className={styles.body}>
           <Badge tone="primary">{product.category}</Badge>
@@ -57,6 +58,7 @@ export default function ProductCard({ product }) {
           </div>
         </div>
       </a>
+      
       <div className={styles.footer}>
         <Button fullWidth size="sm" onClick={handleAddToCart}>
           {isAuthenticated ? '+ Keranjang' : '🔒 Login untuk Beli'}

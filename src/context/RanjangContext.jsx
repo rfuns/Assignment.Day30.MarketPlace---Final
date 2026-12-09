@@ -55,5 +55,4 @@ export function RanjangProvider({ children }) {
   return <RanjangContext.Provider value={value}>{children}</RanjangContext.Provider>
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
 export const useRanjang = () => useContext(RanjangContext)

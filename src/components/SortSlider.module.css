@@ -55,7 +55,6 @@
   color: var(--color-primary-dark);
 }
 
-/* ── Track ── */
 .sliderWrap {
   position: relative;
   height: 20px;
@@ -89,7 +88,7 @@
   transition: width 0.2s ease;
 }
 
-/* ── Range input (native, styled) ── */
+
 .range {
   position: relative;
   z-index: 1;
@@ -113,9 +112,11 @@
   box-shadow: 0 1px 4px rgb(0 0 0 / 0.18);
   transition: transform 0.15s, border-color 0.15s;
 }
+
 .range::-webkit-slider-thumb:hover {
   transform: scale(1.2);
 }
+
 .range:focus-visible::-webkit-slider-thumb {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
@@ -131,11 +132,11 @@
   cursor: pointer;
 }
 
-/* Sembunyikan track bawaan browser */
+
 .range::-webkit-slider-runnable-track { background: transparent; }
 .range::-moz-range-track { background: transparent; }
 
-/* ── Tick labels ── */
+
 .ticks {
   display: flex;
   justify-content: space-between;

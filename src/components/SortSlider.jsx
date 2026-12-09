@@ -1,17 +1,5 @@
 import styles from './SortSlider.module.css'
 
-/**
- * SortSlider — dua slider (Harga & Rating) sebagai pengganti dropdown sort.
- *
- * Nilai slider:
- *   0  → tidak ada sort aktif (default)
- *   1  → sort ascending  (termurah / rating rendah)
- *   2  → sort descending (termahal / rating tinggi)
- *
- * Props:
- *   sort     — nilai sort aktif: '' | 'price-asc' | 'price-desc' | 'rating-asc' | 'rating'
- *   onChange — callback (sortValue: string) => void
- */
 
 const PRICE_VALUES = ['', 'price-asc', 'price-desc']   // 0, 1, 2
 const RATING_VALUES = ['', 'rating-asc', 'rating']      // 0, 1, 2

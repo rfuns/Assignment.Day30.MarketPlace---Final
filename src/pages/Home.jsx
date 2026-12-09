@@ -34,16 +34,13 @@ export default function Home() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  // Teks di kolom pencarian dipisah dari `q` di URL supaya API tidak dipanggil tiap ketukan.
+
   const [search, setSearch] = useState(query)
   const lastPushed = useRef(query)
 
-  // Flag: apakah user sudah berinteraksi (search / filter / sort)?
-  // Dihitung dari URL — jika ada salah satu param aktif, berarti sudah ada interaksi.
-  const hasFilter = !!(category || query || sort || params.get('page'))
+   const hasFilter = !!(category || query || sort || params.get('page'))
 
-  // Ubah satu/lebih parameter URL; reset ke halaman 1 kecuali yang diubah adalah `page`.
-  const update = (changes) => {
+   const update = (changes) => {
     setParams((prev) => {
       const next = new URLSearchParams(prev)
       Object.entries(changes).forEach(([k, v]) => (v ? next.set(k, v) : next.delete(k)))
@@ -52,11 +49,9 @@ export default function Home() {
     })
   }
 
-  // Klik tombol kategori (selain "Semua") memerlukan login.
-  // Jika belum login, arahkan ke /login dengan menyimpan URL tujuan (termasuk ?category=...).
-  const handleCategoryClick = (categoryName) => {
+    const handleCategoryClick = (categoryName) => {
     if (!isAuthenticated) {
-      // Bangun URL tujuan: halaman saat ini + parameter category yang baru dipilih
+      
       const targetParams = new URLSearchParams(params)
       targetParams.set('category', categoryName)
       targetParams.delete('page')
@@ -67,12 +62,12 @@ export default function Home() {
     update({ category: categoryName })
   }
 
-  // Fetch categories sekali saat mount.
+ 
   useEffect(() => {
     api.getCategories().then(setCategories).catch(() => {})
   }, [])
 
-  // Debounce: dorong teks ke URL (dan memicu fetch) setelah user berhenti mengetik.
+
   useEffect(() => {
     if (search === query) return
     const timer = setTimeout(() => {
@@ -80,10 +75,10 @@ export default function Home() {
       update({ q: search })
     }, DEBOUNCE_MS)
     return () => clearTimeout(timer)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    
   }, [search])
 
-  // Sinkronkan kolom pencarian jika `q` berubah dari luar (mis. tombol Reset filter / back).
+
   useEffect(() => {
     if (query !== lastPushed.current) {
       lastPushed.current = query
@@ -91,8 +86,7 @@ export default function Home() {
     }
   }, [query])
 
-  // Initial load: fetch semua produk via GET /products (tanpa search?page di network).
-  // Hanya berjalan sekali saat pertama kali buka web dan belum ada filter/search aktif.
+  
   useEffect(() => {
     if (hasFilter) return
     let active = true
@@ -102,7 +96,7 @@ export default function Home() {
       .getProducts()
       .then((data) => {
         if (!active) return
-        // Simulasi pagination di sisi client untuk tampilan awal
+
         const totalItems = data.length
         const totalPgs = Math.max(1, Math.ceil(totalItems / PER_PAGE))
         setProducts(data.slice(0, PER_PAGE))
@@ -114,10 +108,10 @@ export default function Home() {
     return () => {
       active = false
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    
   }, [])
 
-  // Fetch dengan filter/sort/pagination via GET /products/search — hanya saat ada interaksi.
+ 
   useEffect(() => {
     if (!hasFilter) return
     let active = true
@@ -173,7 +167,7 @@ export default function Home() {
       </div>
 
       <div className={styles.chips} role="group" aria-label="Kategori">
-        {/* Tombol "Semua" — bebas tanpa login */}
+
         <button
           type="button"
           className={cx(styles.chip, !category && styles.chipActive)}
@@ -181,7 +175,7 @@ export default function Home() {
         >
           Semua
         </button>
-        {/* Tombol per kategori — memerlukan login */}
+
         {categories.map((c) => (
           <button
             key={c}

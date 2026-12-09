@@ -1,7 +1,7 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
-// Halaman hanya untuk user login. `role="seller"` membatasi ke seller saja.
+
 export default function ProtectedRoute({ role }) {
   const { isAuthenticated, user } = useAuth()
   const location = useLocation()

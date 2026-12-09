@@ -1,11 +1,11 @@
-/* ── Wrapper — dua opsi berdampingan ── */
+
 .wrap {
   display: inline-flex;
   align-items: center;
   gap: 4px;
 }
 
-/* ── Tiap opsi (Light / Dark) ── */
+
 .option {
   display: inline-flex;
   align-items: center;
@@ -30,7 +30,7 @@
   color: var(--color-text);
 }
 
-/* Opsi yang sedang aktif */
+
 .option[aria-pressed='true'] {
   color: var(--color-text);
 }
@@ -40,7 +40,7 @@
   outline-offset: 2px;
 }
 
-/* ── Tickmark ── */
+
 .tick {
   font-size: 0.95rem;
   line-height: 1;
@@ -53,7 +53,7 @@
   color: var(--color-primary);
 }
 
-/* ── Emoji ikon ── */
+
 .icon {
   font-size: 1rem;
   line-height: 1;

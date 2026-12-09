@@ -20,7 +20,8 @@ export default function ThemeToggle() {
 
   return (
     <div className={styles.wrap} role="group" aria-label="Pilih tema tampilan">
-      {/* Light */}
+
+      /* Light */
       <button
         type="button"
         className={styles.option}
@@ -28,6 +29,7 @@ export default function ThemeToggle() {
         onClick={() => select('light')}
         title="Mode terang"
       >
+
         <span className={styles.tick} data-active={theme === 'light'}>
           {theme === 'light' ? '☑' : '☐'}
         </span>
@@ -35,7 +37,7 @@ export default function ThemeToggle() {
         <span className={styles.label}>Light</span>
       </button>
 
-      {/* Dark */}
+     /*Dark*/
       <button
         type="button"
         className={styles.option}
@@ -43,6 +45,7 @@ export default function ThemeToggle() {
         onClick={() => select('dark')}
         title="Mode gelap"
       >
+        
         <span className={styles.tick} data-active={theme === 'dark'}>
           {theme === 'dark' ? '☑' : '☐'}
         </span>
@@ -51,4 +54,5 @@ export default function ThemeToggle() {
       </button>
     </div>
   )
+
 }

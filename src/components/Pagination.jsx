@@ -2,7 +2,7 @@ import Button from './Button'
 import { cx } from '../utils/format'
 import styles from './Pagination.module.css'
 
-// Menampilkan nomor halaman dengan elipsis: 1 … 4 5 6 … 10
+
 function pageList(page, total) {
   const pages = new Set([1, total, page - 1, page, page + 1])
   const sorted = [...pages].filter((p) => p >= 1 && p <= total).sort((a, b) => a - b)
@@ -38,6 +38,7 @@ export default function Pagination({ page, totalPages, onChange }) {
             </li>
           ),
         )}
+        
       </ul>
       <Button variant="secondary" size="sm" disabled={page === totalPages} onClick={() => onChange(page + 1)}>
         Next ›

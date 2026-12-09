@@ -1,6 +1,6 @@
 .stack { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 .stack > * { max-width: 100%; }
-/* Tombol kembali tetap menempel di bawah navbar (tinggi 65px) saat scroll */
+
 .back {
   position: sticky;
   top: 65px;

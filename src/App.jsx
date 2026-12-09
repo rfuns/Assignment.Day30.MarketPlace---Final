@@ -15,7 +15,7 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        {/* Publik */}
+      
         <Route index element={<Home />} />
         <Route path="products/:id" element={<ProductDetail />} />
         <Route path="ranjang" element={<Ranjang />} />
@@ -23,13 +23,13 @@ export default function App() {
         <Route path="login" element={<Login />} />
         <Route path="register" element={<Register />} />
 
-        {/* login (token) */}
+     
         <Route element={<ProtectedRoute />}>
           <Route path="users" element={<Users />} />
           <Route path="users/:id" element={<UserDetail />} />
         </Route>
 
-        {/* login sebagai seller */}
+       
         <Route element={<ProtectedRoute role="seller" />}>
           <Route path="seller" element={<Seller />} />
         </Route>

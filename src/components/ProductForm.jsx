@@ -6,7 +6,7 @@ import styles from './ProductForm.module.css'
 
 const EMPTY = { title: '', price: '', category: '', image: '', description: '' }
 
-// Form tambah/edit produk. `initial` terisi saat edit.
+
 export default function ProductForm({ initial, categories = [], onSubmit, onCancel }) {
   const [form, setForm] = useState(initial ? { ...EMPTY, ...initial } : EMPTY)
   const [error, setError] = useState('')

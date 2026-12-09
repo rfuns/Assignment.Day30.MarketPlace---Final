@@ -5,13 +5,13 @@
   background: var(--color-surface, #ffffff);
   border-bottom: 1px solid var(--color-border);
 }
+
 .bar { display: flex; align-items: center; justify-content: space-between; min-height: 64px; position: relative; }
-/* Navbar selebar layar: logo + "MarketPlace" menempel kiri, pilihan Light/Dark menempel kanan */
 .header .bar { max-width: none; margin: 0; }
 .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.25rem; text-decoration: none; }
-/* PNG berlatar putih: sudut dibulatkan agar rapi di mode gelap */
 .logo { width: 32px; height: 32px; object-fit: contain; flex-shrink: 0; border-radius: 8px; }
 .name span { color: var(--color-primary); }
+
 .toggle {
   display: none;
   background: none;
@@ -22,9 +22,8 @@
   height: 40px;
   cursor: pointer;
 }
+
 .tools { display: flex; align-items: center; gap: 8px; }
-/* Menu mengisi sisa ruang; margin auto pada link pertama dan blok aksi membuat link tetap di tengah
-   sementara tombol Masuk/Daftar rapat ke kanan, dekat pilihan Light/Dark. */
 .bar { gap: 12px; }
 .menu { display: flex; align-items: center; gap: 4px; flex: 1; }
 .menu > :first-child { margin-left: auto; }
@@ -38,6 +37,7 @@
   color: var(--color-muted);
   font-weight: 500;
 }
+
 .link:hover { background: var(--color-bg); color: var(--color-text); }
 .active { color: var(--color-primary); background: var(--color-primary-soft); }
 .count {
@@ -50,6 +50,7 @@
   font-weight: 700;
   text-align: center;
 }
+
 .actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .hello { font-size: 0.9rem; color: var(--color-muted); max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -69,6 +70,7 @@
     border-bottom: 1px solid var(--color-border);
     box-shadow: var(--shadow);
   }
+  
   .open { display: flex; }
   .menu > :first-child { margin-left: 0; }
   .actions { margin: 8px 0 0; justify-content: space-between; flex-wrap: wrap; }
