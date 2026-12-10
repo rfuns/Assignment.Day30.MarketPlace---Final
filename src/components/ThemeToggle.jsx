@@ -21,7 +21,7 @@ export default function ThemeToggle() {
   return (
     <div className={styles.wrap} role="group" aria-label="Pilih tema tampilan">
 
-      /* Light */
+      
       <button
         type="button"
         className={styles.option}
@@ -37,7 +37,7 @@ export default function ThemeToggle() {
         <span className={styles.label}>Light</span>
       </button>
 
-     /*Dark*/
+   
       <button
         type="button"
         className={styles.option}
