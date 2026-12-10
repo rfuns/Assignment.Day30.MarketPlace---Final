@@ -47,7 +47,7 @@ export default function Navbar() {
           <div className={styles.actions}>
             {isAuthenticated ? (
               <>
-                <span className={styles.hello}>Hi, {user.first_name || user.username}</span>
+                <span className={styles.hello}>Hi, {user.username}</span>
                 <Button variant="secondary" size="sm" onClick={handleLogout}>Logout</Button>
               </>
             ) : (
