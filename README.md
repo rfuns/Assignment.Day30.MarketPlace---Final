@@ -20,8 +20,8 @@ Akun demo (dari data seed):
 
 | Peran   | Username    | Password     |
 | ------- | ----------- | ------------ |
-| Seller  | `Erfan-beli` | `erf4N$` |
-| Pembeli | `Erfan-jual` | `Erf4n@` |
+| Pembeli | `Erfan-beli` | `erf4N$` |
+| Seller  | `Erfan-jual` | `Erf4n@` |
 
 Seller pertama kali bisa juga dibuat lewat halaman **Daftar** (pilih "Seller").
 

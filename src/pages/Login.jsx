@@ -46,9 +46,9 @@ export default function Login() {
           <Field label="Password" type="password" autoComplete="current-password" value={form.password} onChange={set('password')} placeholder = "Password yang terdaftar" />
           <Button type="submit" size="lg" fullWidth loading={loading}>Login</Button>
           <p className={styles.hint}>
-            Akun demo seller: <code>Erfan-beli</code> / <code>erf4N$</code>
+            Akun demo seller: <code>Erfan-jual</code> / <code>Erf4n@</code>
             <br />
-            Akun demo pembeli: <code>Erfan-jual</code> / <code>Erf4n@</code>
+            Akun demo pembeli: <code>Erfan-beli</code> / <code>erf4N$</code>
           </p>
           <p className={styles.alt}>Belum punya akun? <Link to="/register">Daftar</Link></p>
         </form>
