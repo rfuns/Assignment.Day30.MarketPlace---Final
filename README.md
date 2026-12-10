@@ -8,7 +8,7 @@ Data awal (produk & user) diambil dari [FakeStoreAPI](https://fakestoreapi.com/d
 
 **Repository:** https://github.com/rfuns/Assignment.Day30.MarketPlace.git
 
-## Menjalankan
+## Persiapan Awal Menjalankan
 
 ```bash
 npm install
@@ -27,19 +27,19 @@ Seller pertama kali bisa juga dibuat lewat halaman **Daftar** (pilih "Seller").
 
 ## Deploy di Netlify
 
-Netlify menerbitkan `dist` dan menjalankan Express untuk `/api` lewat Netlify Server. Netlify menerapkan migrasi PostgreSQL secara otomatis untuk mengisi katalog awal dan menyimpan akun serta perubahan produk. Akun demo dari `server/db.json` hanya tersedia saat pengembangan lokal; gunakan halaman **Daftar** untuk membuat akun di situs Netlify.
+Netlify membantu utk melakukan Deploy. Pertama yang dilakukan adalah membuat akun di Netlify  
 
 ## Fitur utama
 
-- Daftar produk, detail produk, filter kategori, pencarian (dengan debounce 400 ms), dan pengurutan. Semuanya diproses server lewat `GET /products/search`.
-- **Pagination** di Home (8 produk per halaman, dipotong di server, tersimpan di URL `?page=`).
-- Login & register, token JWT disimpan di `localStorage` dan dikirim sebagai `Authorization: Bearer <token>`.
-- **Protected routes**: `/users` dan `/users/:id` (wajib login), `/seller` (wajib login sebagai seller). Akses tanpa login dialihkan ke `/login` lalu kembali ke halaman tujuan setelah berhasil login.
+- Daftar produk, detail produk, filter kategori, pencarian, dan pengurutan. Semuanya diproses lewat `GET /products/search`.
+- **Pagination** di Beranda (ada 8 produk per halaman, tersimpan di URL `?page=`).
+- Login & register, disimpan di `localStorage`.
+- **Protected routes**: `/users` dan `/users/:id` (wajib mela=kukan login), `/seller` (wajib untuk login juga sebagai seller). Akses tanpa login akan dialihkan ke `/login` lalu kembali ke halaman tujuan (terakhir yang dibuka) setelah berhasil login.
 - Dashboard seller: tambah, ubah, dan hapus produk (POST/PUT/DELETE tersimpan ke database).
 
 ## Database & Endpoint
 
-Database lokal: `server/db.json` (dibuat oleh `server/seed.js`). Database di Netlify: PostgreSQL. Semua endpoint berada di bawah `/api`.
+Database lokal: `server/db.json` (dibuat oleh `server/seed.js`). Semua endpoint berada di bawah `/api`.
 
 ### Endpoint FakeStoreAPI
 
@@ -47,14 +47,14 @@ Database lokal: `server/db.json` (dibuat oleh `server/seed.js`). Database di Net
 | ------ | ---- | ---------- | ---- |
 | GET | `/products` | Daftar produk | - |
 | GET | `/products/:id` | Detail produk | - |
-| GET | `/products/search` | Filter + urut + paginasi (`category`, `q`, `sort`, `page`, `limit`) | - |
+| GET | `/products/search` | Filter + urut + pagination (`category`, `q`, `sort`, `page`, `limit`) | - |
 | GET | `/products/categories` | Daftar kategori | - |
 | GET | `/products/category/:name` | Produk per kategori | - |
 | POST | `/products` | Tambah produk | Seller |
 | PUT | `/products/:id` | Ubah produk | Seller |
 | DELETE | `/products/:id` | Hapus produk | Seller |
-| GET | `/users` | Daftar user/pembeli | Token |
-| POST | `/auth/login` | Login, mengembalikan token | - |
+| GET | `/users` | Daftar user/pembeli | Password |
+| POST | `/auth/login` | Login, mengembalikan Password | - |
 
 ### Endpoint Register / Login / Users
 
@@ -71,12 +71,11 @@ Catatan: `POST /auth/login` dan `POST /login` memakai handler yang sama, begitu 
 
 ## Fitur tambahan di luar requirement
 
-- Keranjang belanja (tersimpan di `localStorage`) dengan ubah jumlah, hapus, dan checkout simulasi.
+- Keranjang belanja (tersimpan di `localStorage`) dapat melakukan ubah jumlah, hapus, dan checkout simulasi.
 - Pencarian produk, pengurutan (harga/rating), dan filter kategori yang tersimpan di URL.
 - Role seller/pembeli dengan pembatasan akses di backend (403) maupun frontend.
-- Halaman daftar pengguna dengan pagination dan halaman detail pengguna.
-- Auto logout jika token tidak valid/kedaluwarsa.
-- Password di-hash (scrypt), token JWT berlaku 12 jam.
+- Auto logout jika Password tidak valid/kedaluwarsa.
+- Password di-hash (scrypt)
 - Perubahan produk dari dashboard seller benar-benar tersimpan di database (berbeda dengan FakeStoreAPI asli yang hanya simulasi).
 - Halaman 404, loading spinner, dan pesan error di setiap proses.
 
@@ -86,3 +85,4 @@ Catatan: `POST /auth/login` dan `POST /login` memakai handler yang sama, begitu 
 • Jika belum login seharusnya tidak bisa menambah keranjang atau bisa nambah ke keranjang tp saat checkout maka harus dilarikan/diarahkan ke login dahulu jika belum daftar maka daftar dulu.
 • Mode Dark dan Light dibuatkan sejajar.
 • Urutan utk sort product dibuat sesuai dengan line chart atau garis makin ke kanan makin mahal dari sisi harga dan makin tinggi dari rating.
+• Logo MarketPlace rata kanan, tombol Masuk dan Daftar rata kiri dekat dengan pilihan Light dan Dark (Rata paling Kanan)
